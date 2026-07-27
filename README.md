@@ -1,209 +1,267 @@
-# 🚗 AutoCare Nepal — Premium Automotive Service Booking & Tracking Platform
+# 🚗 AutoCare Nepal — Enterprise Automotive Service Booking & Management Platform
 
-AutoCare Nepal is a state-of-the-art, fully featured automotive service booking, real-time tracking, and administrative management platform tailored specifically for the Nepalese market. Built as a high-performance **MERN Stack** application, it provides a comprehensive end-to-end portal for vehicle owners (customers), service technicians, operators, and platform administrators.
+[![React 19](https://img.shields.io/badge/Frontend-React_19-blue.svg?style=flat-square&logo=react)](https://react.dev/)
+[![Express.js](https://img.shields.io/badge/Backend-Express.js-lightgrey.svg?style=flat-square&logo=express)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/Database-MongoDB-green.svg?style=flat-square&logo=mongodb)](https://www.mongodb.com/)
+[![Vite](https://img.shields.io/badge/Bundler-Vite-646CFF.svg?style=flat-square&logo=vite)](https://vitejs.dev/)
+[![TanStack Router](https://img.shields.io/badge/Routing-TanStack_Router-FF4154.svg?style=flat-square)](https://tanstack.com/router)
+[![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind_CSS-38B2AC.svg?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
+[![Payment Gateways](https://img.shields.io/badge/Payments-eSewa_%7C_Khalti-red.svg?style=flat-square)](https://esewa.com.np)
 
----
-
-## 🌟 Core System Modules
-
-### 👤 Customer Experience Portal
-* **Dynamic Service Catalog**: Interactive showcase of standard automotive services (detailing, foam washing, wheel alignment, oil replacement, general repairs) detailing features, price lists, and approximate service durations.
-* **Multi-Step Checkout**: Frictionless, interactive booking flow gathering vehicle details, pickup/drop logistics preferences, calendar scheduling slots, and integrated digital payment choices.
-* **Real-Time Service Tracker**: Live timeline milestones showing service progress from confirmed booking, through vehicle inspection, service-in-progress, quality checks, to final readiness.
-* **Persisted Chat Support**: Instant chat connection to automated customer support with simulated smart responses.
-* **Loyalty & Tier Dashboard**: Automatic point accumulation on checkout (10% of order price) with progression levels (Bronze, Silver, Gold, Platinum) and reward unlock meters.
-* **Digital Garage**: Add, edit, and select from stored customer vehicles for fast checkouts.
-
-### 📊 Administrative Dashboard
-* **Analytics Visualization**: Dynamic monthly revenue charts, service demand distribution pie charts, and weekly booking trends using `Recharts`.
-* **Operations Manager**: Complete database table views of bookings and status indicators.
-* **Technician Dispatch**: Assign specific service technicians and estimate vehicle delivery times (ETA).
-* **Customer Logbook**: Live index of customers, account standings, and account suspension controls.
-
-### 🛡️ Superadmin Security Center
-* **Immutable Audit Logs**: Fully logged user actions (registrations, system logins, checkout creations, and status revisions) with severity markers (`info`, `warn`, `critical`).
-* **Role & Access Manager**: Complete matrix view of user roles (Customer, Admin, Superadmin) and permission groups.
-* **Live Attack Shield**: Computerized status dashboards displaying simulated traffic loads and network threats.
+**AutoCare Nepal** is an enterprise-grade, full-stack automotive service booking, real-time vehicle status tracking, and administrative management platform engineered specifically for the Nepalese automotive industry. Built on a modern **MERN Stack** architecture (MongoDB, Express, React 19, Node.js), it delivers a seamless end-to-end operational portal connecting vehicle owners (customers), service technicians, workshop managers, and system security administrators.
 
 ---
 
-## 💳 Payment Gateway Integrations
+## 📋 Table of Contents
 
-AutoCare Nepal integrates the two most popular digital payment systems in Nepal: **eSewa** and **Khalti**.
+- [🌟 Core System Architecture & Modules](#-core-system-architecture--modules)
+  - [👤 Customer Portal](#-customer-portal)
+  - [📊 Administrative Control Dashboard](#-administrative-control-dashboard)
+  - [🛡️ Superadmin Security & Governance](#-superadmin-security--governance)
+- [💳 Payment Gateway Protocols](#-payment-gateway-protocols)
+  - [1. eSewa Integration (e-Pay v2 REST Protocol)](#1-esewa-integration-e-pay-v2-rest-protocol)
+  - [2. Khalti Integration (KPG-1 Popup Widget Protocol)](#2-khalti-integration-kpg-1-popup-widget-protocol)
+- [📈 Analytics Engine & Growth Delta Logic](#-analytics-engine--growth-delta-logic)
+- [🛠️ Technology Stack](#️-technology-stack)
+- [📐 System Architecture Diagram](#-system-architecture-diagram)
+- [🔌 REST API Reference](#-rest-api-reference)
+- [🚀 Setup & Installation](#-setup--installation)
+- [👤 Seeded Test Credentials](#-seeded-test-credentials)
+- [📧 Email Notification Service (SMTP)](#-email-notification-service-smtp)
+
+---
+
+## 🌟 Core System Architecture & Modules
+
+### 👤 Customer Portal
+* **Dynamic Service Catalog**: Interactive showcase of standard and premium automotive services (Foam Washing, Engine Detailing, Wheel Alignment & Balancing, Full Synthetic Oil Replacement, Complete Diagnostic Inspection) detailing feature sets, pricing matrices, and estimated durations.
+* **Multi-Step Checkout Engine**: Streamlined booking wizard gathering vehicle metrics, pickup/drop logistics preferences, date/time scheduling slots, and integrated digital payment choices.
+* **Real-Time Service Tracker**: Milestone progress tracker showing vehicle status from Booking Confirmed -> Vehicle Inspection -> Service In-Progress -> Quality Assurance -> Ready for Delivery.
+* **Persisted Customer Chat Support**: Instant real-time chat interface connecting customers with automated workshop support agents.
+* **Loyalty & Tier Rewards Program**: Automated point calculation on checkout (10% rebate per order) with tier progression thresholds (**Bronze**, **Silver**, **Gold**, **Platinum**) unlocking exclusive service discounts.
+* **Digital Garage**: Personal vehicle repository allowing users to save, manage, and pre-select multiple vehicles for rapid checkout.
+
+### 📊 Administrative Control Dashboard
+* **Analytics Visualization Suite**: Dynamic interactive charts powered by `Recharts` displaying monthly revenue distributions, service demand breakdown, and weekly booking volume metrics.
+* **Operations Manager**: Centralized operational table views with real-time status toggles, filtering, and manual booking overrides.
+* **Technician Dispatch System**: Assign dedicated mechanics/technicians to active bookings and update estimated completion times (ETA).
+* **Customer Logbook**: Index of customer accounts with activity history, order frequency, and account management tools.
+
+### 🛡️ Superadmin Security & Governance
+* **Immutable Audit Trail**: Comprehensive logging of critical platform actions (user registrations, logins, payment verifications, status modifications) enriched with IP tracking and severity levels (`info`, `warn`, `critical`).
+* **Role-Based Access Control (RBAC)**: Fine-grained permission matrices enforcing access boundaries across Customer, Admin, and Superadmin tiers.
+* **Live Threat Shield**: Computerized status monitoring displaying simulated network throughput, server health, and security metrics.
+
+---
+
+## 💳 Payment Gateway Protocols
+
+AutoCare Nepal features native backend integration with Nepal's primary digital payment platforms: **eSewa** and **Khalti**.
 
 ### 1. eSewa Integration (e-Pay v2 REST Protocol)
-We utilize eSewa's modern **e-Pay v2** protocol for booking checkouts:
-* **Signature Generation**: The backend generates an HMAC-SHA256 signature using the secret key (`8gBm/:&EnhH.1/q`) on the payload parameters (`total_amount`, `transaction_uuid`, `product_code`).
-* **Secure Client Submission**: The server returns the signed configuration parameters. The frontend generates a hidden HTML form programmatically and posts it securely to eSewa's gateway endpoint (`rc-epay.esewa.com.np`).
-* **Status Lookup & Verification**: Upon user redirection, the backend issues an API verification request with the signed parameters to verify payment legitimacy before finalizing the booking.
 
-### 2. Khalti Integration (KPG-1 Sandbox Popup Widget)
-To maintain compatibility with standard test credentials without requiring account upgrades, we support the classic **Khalti KPG-1 popup widget**:
-* **Frontend Widget Invocator**: The frontend dynamically loads the script `khalti-checkout.iffe.js` and opens the login dialog directly within the portal using the public test credentials (`test_public_key_617c4c6fe77c441d88451ec1408a0c0e`).
-* **Test Accounts Supported**:
-  * **Test Khalti Mobile IDs**: `9800000000` through `9800000005`
-  * **Sandbox MPIN**: `1111`
-  * **Sandbox OTP**: `987654`
-* **Secure Backend Verification**: Once successful, the frontend receives a `token` and `amount` payload. It forwards these to the server verification endpoint, which validates the payment against Khalti's live validation route (`https://khalti.com/api/v2/payment/verify/`) with the test secret key (`test_secret_key_3f78fb6364ef4bd1b5fc670ce33a06f5`).
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Customer
+    participant Frontend as Vite React SPA
+    participant Server as Express REST API
+    participant eSewa as eSewa Gateway Endpoint
+
+    Customer->>Frontend: Selects eSewa & Submits Booking
+    Frontend->>Server: POST /api/bookings (paymentMethod: 'eSewa')
+    Note over Server: Server computes HMAC-SHA256 Signature<br/>using Secret Key (8gBm/:&EnhH.1/q)
+    Server-->>Frontend: Returns Signed Payload Parameters
+    Frontend->>eSewa: Auto-submits HTML Form POST (rc-epay.esewa.com.np)
+    Customer->>eSewa: Authenticates & Approves Payment
+    eSewa-->>Frontend: Redirects to /payment-success with encoded token
+    Frontend->>Server: GET /api/bookings/verify-payment?encoded_data=...
+    Server->>eSewa: Queries eSewa status verification endpoint
+    eSewa-->>Server: Payment Verified (200 OK)
+    Server-->>Frontend: Booking Status Updated to "Confirmed"
+```
+
+### 2. Khalti Integration (KPG-1 Popup Widget Protocol)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Customer
+    participant Frontend as Vite React SPA
+    participant KhaltiWidget as Khalti SDK Widget
+    participant Server as Express REST API
+    participant KhaltiAPI as Khalti Verification API
+
+    Customer->>Frontend: Selects Khalti Payment
+    Frontend->>KhaltiWidget: Triggers KhaltiCheckout.show()
+    Customer->>KhaltiWidget: Inputs Mobile Number & MPIN
+    KhaltiWidget-->>Frontend: Returns Payment Token & Amount
+    Frontend->>Server: POST /api/bookings/verify-payment (token, amount)
+    Server->>KhaltiAPI: POST https://khalti.com/api/v2/payment/verify/
+    Note over Server: Authorizes with Secret Key<br/>(test_secret_key_3f78fb6364ef4bd1b5fc670ce33a06f5)
+    KhaltiAPI-->>Server: Response State: Verified (State: Complete)
+    Server-->>Frontend: Returns Confirmed Booking Payload
+```
+
+#### Sandbox Test Credentials:
+* **Khalti Test Mobile Numbers**: `9800000000` through `9800000005`
+* **Sandbox MPIN**: `1111`
+* **Sandbox OTP Code**: `987654`
 
 ---
 
-## 📈 Growth Metrics Delta Analytics
+## 📈 Analytics Engine & Growth Delta Logic
 
-To provide administrators with real-time operational feedback, our dashboard analytics engine calculates month-over-month growth values for **Revenue** and **Bookings**:
-* **Baseline Initialization**: The system aggregates bookings by month. To handle empty databases, newly seeded databases, or the start of new calendar months, the engine pre-populates the array with the current and previous months (initialized to `0`).
-* **Growth Delta Logic**:
-  * If both months have active data, growth is calculated as:
-    $$\text{Delta} = \frac{\text{Current Month} - \text{Previous Month}}{\text{Previous Month}} \times 100$$
-  * If the previous month had `0` bookings and the current month has active transactions, growth is set to a clean `+100%` baseline rather than breaking or displaying `0%`.
+To provide administrators with accurate operational insights, the dashboard analytics engine calculates month-over-month percentage growth for **Revenue** and **Booking Volume**:
+
+$$\text{Growth Delta (\%)} = \left( \frac{\text{Current Month Metrics} - \text{Previous Month Metrics}}{\text{Previous Month Metrics}} \right) \times 100$$
+
+* **Baseline Initialization**: The system aggregates historical bookings by calendar month. If a database is newly initialized or at the start of a calendar period, missing months are populated with baseline zero structures.
+* **Edge-Case Normalization**: If the previous month records `0` transactions and the current month has active volume, the growth rate is normalized to `+100%` to prevent division-by-zero errors (`NaN`).
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Layer | Technology | Key Libraries |
+| Layer | Technology / Tool | Highlights & Purpose |
 | :--- | :--- | :--- |
-| **Frontend** | React 19 (SPA) | Vite, TanStack Router (Fully Type-Safe), TanStack Query, Tailwind CSS, Recharts, Sonner, Lucide React |
-| **Backend** | Node.js, Express.js | JSON Web Tokens (JWT), BcryptJS, Cookie Parser, CORS, Dotenv |
-| **Database** | MongoDB | Mongoose (ODM), Automatic Database Seeding |
+| **Frontend Framework** | React 19 (SPA) | Modern reactive component hierarchy |
+| **Routing** | TanStack Router | Type-safe declarative routing and search param decoding |
+| **Build Tooling** | Vite | Ultra-fast HMR and optimized asset compilation |
+| **Styling** | Tailwind CSS + Lucide Icons | Responsive utility layout system with custom components |
+| **Data Visualization** | Recharts | Composable responsive charts for admin dashboard |
+| **Toast Notifications** | Sonner | Real-time feedback alerts |
+| **Backend Environment**| Node.js & Express.js | High-throughput asynchronous REST API server |
+| **Database & ODM** | MongoDB & Mongoose | Document datastore with schema validation and pre-save hooks |
+| **Security & Auth** | JWT + Cookie Parser + BcryptJS | HTTP-only cookie session management and password hashing |
+| **Email Dispatcher** | Nodemailer | Transactional email notification pipeline with fallback mock mode |
 
 ---
 
-## 📐 System Architecture
-
-The following diagram maps out the data flow and reverse-proxy interface of the application:
+## 📐 System Architecture Diagram
 
 ```mermaid
 graph TD
-    subgraph Client [Vite React SPA - Port 5173]
+    subgraph ClientLayer [Client Tier - Port 5173]
         UI[React UI Components] --> Router[TanStack Router]
-        Router --> API[Axios/Fetch Clients]
+        Router --> Query[TanStack Query / Axios]
     end
 
-    subgraph ReverseProxy [Vite Dev Server Proxy]
-        API -->|/api/... requests| Proxy[Vite Dev Server Proxy]
+    subgraph ProxyLayer [Development Reverse Proxy]
+        Query -->|HTTP /api Requests| Proxy[Vite Server Proxy]
     end
 
-    subgraph Server [Express REST API - Port 5001]
-        Proxy -->|Forwards to localhost:5001| Route[Express Router]
-        Route --> AuthM[JWT Cookie Middleware]
-        AuthM --> Controllers[Controllers & Services]
+    subgraph ServerLayer [Application Server Tier - Port 5001]
+        Proxy -->|Forwarded Requests| Express[Express REST Router]
+        Express --> AuthMiddleware[JWT & Security Middleware]
+        AuthMiddleware --> ServiceControllers[Controllers & Domain Logic]
+        ServiceControllers --> Mailer[Nodemailer Dispatcher]
     end
 
-    subgraph Database [Database Cluster]
-        Controllers -->|Mongoose Queries| Mongo[(MongoDB)]
+    subgraph ExternalServices [External Integrations]
+        ServiceControllers -->|Payment Verification| eSewaGateway[eSewa e-Pay v2 API]
+        ServiceControllers -->|Token Verification| KhaltiGateway[Khalti KPG-1 API]
+        Mailer -->|SMTP Protocol| SMTP[Google Gmail SMTP]
+    end
+
+    subgraph DatabaseLayer [Data Tier]
+        ServiceControllers -->|Mongoose Queries| Mongo[(MongoDB Storage)]
     end
 ```
 
 ---
 
-## 🔌 REST API Endpoints
+## 🔌 REST API Reference
 
-### 🔐 Authentication & Session
-* `POST /api/auth/register`: Register new customer profiles.
-* `POST /api/auth/login`: Validate credentials and issue HTTP-only JWT `auth_session` cookies.
-* `POST /api/auth/logout`: Destroy user cookie sessions and write an audit log entry.
-* `GET /api/auth/me`: Decodes cookies to return the active logged-in user profile.
-* `PATCH /api/auth/profile`: Update user information (vehicle garage additions, addresses, phone numbers).
+### 🔐 Authentication & Session Endpoints
+| Method | Endpoint | Access Level | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Public | Register new customer accounts |
+| `POST` | `/api/auth/login` | Public | Authenticate user credentials & set HTTP-only JWT cookie |
+| `POST` | `/api/auth/logout` | Authenticated | Destroy user session cookie & record audit log |
+| `GET` | `/api/auth/me` | Authenticated | Retrieve profile details of currently authenticated user |
+| `PATCH` | `/api/auth/profile` | Authenticated | Update user metadata, phone number, or digital garage |
 
-### 📅 Booking Operations
-* `POST /api/bookings`: Create a new booking, increment loyalty points, and update tiers.
-* `GET /api/bookings`: Fetch current bookings (customers only see their own, admins see all).
-* `GET /api/bookings/verify-payment`: Verify eSewa or Khalti payments before saving confirmation.
-* `PATCH /api/bookings/:id/status`: Update booking statuses, dispatch technicians, and set ETA (Admin only).
-* `PATCH /api/bookings/:id/cancel`: Cancel bookings (user ownership or admin roles required).
+### 📅 Service Booking Endpoints
+| Method | Endpoint | Access Level | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/bookings` | Customer | Create service booking, calculate loyalty points & tiers |
+| `GET` | `/api/bookings` | Authenticated | Fetch bookings (Customer sees personal; Admin sees all) |
+| `GET` | `/api/bookings/verify-payment` | Public/Auth | Verify eSewa or Khalti payment signatures |
+| `PATCH` | `/api/bookings/:id/status` | Admin | Update booking stage, assign technician, and set ETA |
+| `PATCH` | `/api/bookings/:id/cancel` | Authenticated | Cancel booking (Owner customer or Admin role) |
 
-### 📊 Management & Security
-* `GET /api/admin/analytics`: Computes revenues, totals, service mix shares, and monthly arrays (Admin/Superadmin only).
-* `GET /api/superadmin/audit`: Fetch last 50 platform audit logs (Superadmin only).
+### 📊 Management & Security Endpoints
+| Method | Endpoint | Access Level | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/admin/analytics` | Admin / Superadmin | Compute revenue, monthly distributions, and growth metrics |
+| `GET` | `/api/superadmin/audit` | Superadmin | Retrieve system audit logs with severity levels |
 
 ---
 
 ## 🚀 Setup & Installation
 
-### 1. Configure the Environment
-Create a `.env` file in the `/server` directory:
+### Prerequisites
+- **Node.js**: v18.0.0 or higher
+- **MongoDB**: Active local instance (`mongodb://127.0.0.1:27017`) or MongoDB Atlas connection URI
+
+### 1. Environment Configuration
+Create a `.env` file inside the `/server` directory:
+
 ```env
 PORT=5001
 MONGO_URI=mongodb://127.0.0.1:27017/autocare_nepal
 JWT_SECRET=autocare_secret_key_123456
 NODE_ENV=development
 
-# Email (SMTP Configuration)
+# SMTP Email Configuration (Optional / Fallback to Mock Logging Mode)
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=your-email@gmail.com
-SMTP_PASS=your-app-password
+SMTP_PASS=your-16-character-app-password
 SMTP_FROM="AutoCare Nepal" <no-reply@autocare.com.np>
 ```
 
-### 2. Install Project Dependencies
-Run this command in the project root directory to automatically install packages for the root, frontend client, and backend server:
+### 2. Dependency Installation
+Install dependencies for root, client, and server concurrently:
+
 ```bash
 npm run install:all
 ```
 
-### 3. Launch Development Mode & Auto-Seeding
-Launch both servers concurrently with a single command:
+### 3. Launch Development Server
+Start the development server with live auto-reloading:
+
 ```bash
 npm run dev
 ```
-* **Vite Frontend Dev Host**: `http://localhost:5173/` (reverse proxied `/api` to port 5001)
-* **Express API Host**: `http://localhost:5001/`
 
-Upon the first server launch, if the database is blank (i.e. contains `< 5` bookings), the system will **automatically seed 6 months of historical dashboard data** (70+ bookings, customers, and audit logs) so the analytics and security panels render immediately with complete growth metrics.
+- **Frontend Client**: `http://localhost:5173/`
+- **Backend API**: `http://localhost:5001/`
 
-### 4. Force-Reset & Re-Seed Database (Optional)
-If you wish to wipe the database and trigger a fresh re-seed of the historical datasets, execute the following Node.js script in the `/server` folder:
-```bash
-node -e 'const mongoose = require("mongoose"); mongoose.connect("mongodb://127.0.0.1:27017/autocare_nepal").then(async () => { await mongoose.connection.db.collection("bookings").deleteMany({}); await mongoose.connection.db.collection("users").deleteMany({ role: "Customer" }); await mongoose.connection.db.collection("auditlogs").deleteMany({}); console.log("Database cleared. Please restart backend to re-seed."); process.exit(0); });'
-```
-Once cleared, restart your development server (`npm run dev`) to invoke the seeder.
+> **Note on Automated Seeding**: On the initial server startup, if the database is unpopulated, the application automatically seeds **6 months of historical operational data** (70+ bookings, customer accounts, and security audit logs) so dashboard charts populate immediately.
 
 ---
 
-## 👤 Seeded Test Accounts
+## 👤 Seeded Test Credentials
 
-The MongoDB database automatically seeds the following credentials upon first server launch:
+The database automatically initializes default accounts for evaluation:
 
-| Account Type | Email | Password | Access Level |
+| Role | Email Address | Password | Privileges |
 | :--- | :--- | :--- | :--- |
-| **Customer** | `user@autocare.com` | `password123` | Personal Bookings, Live Tracking, Chat |
-| **Admin** | `admin@autocare.com` | `password123` | Booking management, Technician dispatch, Live Analytics |
-| **Superadmin** | `super@autocare.com` | `password123` | System Security, Access Roles, Audit Logs |
+| **Customer** | `user@autocare.com` | `password123` | Vehicle Garage, Service Booking, Tracking, Chat |
+| **Admin** | `admin@autocare.com` | `password123` | Booking Control, Technician Dispatch, Analytics |
+| **Superadmin** | `super@autocare.com` | `password123` | Security Shield, Audit Log Inspection, Access Roles |
 
 ---
 
-## 📧 Email Notification Service (SMTP) Setup Guide
+## 📧 Email Notification Service (SMTP)
 
-AutoCare Nepal includes an email notification system using **NodeMailer** that triggers transaction emails automatically for:
-* **Booking Creation**: Sent when a user successfully checks out (Cash/Card/eSewa/Khalti).
-* **Booking Status Revisions**: Sent when administrators assign a mechanic or update the work progress.
-* **Booking Cancellation**: Sent immediately if a customer or admin cancels the service slot.
+AutoCare Nepal features an automated email notification system built with **Nodemailer**:
 
-### Setup Instructions (e.g., using Gmail):
+1. **Booking Confirmation**: Sent automatically upon booking creation (Cash/Card/eSewa/Khalti).
+2. **Technician Dispatch & Status Updates**: Triggered when administrators assign mechanics or advance service stages.
+3. **Cancellation Receipts**: Dispatched upon booking cancellation.
 
-1. **Activate Two-Factor Authentication (2FA)**:
-   * Go to your Google Account security settings.
-   * Ensure **2-Step Verification** is turned ON for your email.
-   
-2. **Generate an App Password**:
-   * Under your Google Account's 2-Step Verification settings page, scroll to the bottom and click on **App passwords**.
-   * Select **Mail** as the app and **Other (Custom name)** as the device (enter "AutoCare Nepal").
-   * Copy the generated **16-character security passcode** (without spaces).
-
-3. **Configure Environment Variables**:
-   * Open `/server/.env` and update the SMTP fields:
-     ```env
-     SMTP_HOST=smtp.gmail.com
-     SMTP_PORT=587
-     SMTP_USER=your-email@gmail.com
-     SMTP_PASS=your-16-character-passcode
-     SMTP_FROM="AutoCare Nepal" <no-reply@autocare.com.np>
-     ```
-
-4. **Mock Mode (Default)**:
-   * If the `SMTP_USER` and `SMTP_PASS` parameters contain default placeholders, the mailer runs in **Mock Logging Mode**.
-   * In this mode, booking notifications are formatted and logged straight to the backend terminal window instead of making network calls, preventing server crashes during offline testing.
-#   A u t o C a r e  
- 
+### Mock Logging Fallback
+If `SMTP_USER` or `SMTP_PASS` are unset or contain placeholder strings, Nodemailer automatically operates in **Mock Logging Mode**, printing beautifully formatted email content directly to the backend terminal without throwing errors or requiring external network calls.
