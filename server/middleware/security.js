@@ -2,17 +2,30 @@ const AuditLog = require('../models/AuditLog');
 const User = require('../models/User');
 
 class SecurityMonitor {
-  static async logEvent({ userId, userEmail, action, ip, userAgent, details, status = 'SUCCESS', severity = 'info' }) {
+  static getClientIp(req) {
+    if (!req) return '-';
+    return (
+      req.headers['x-forwarded-for']?.split(',')[0]?.trim() ||
+      req.socket?.remoteAddress ||
+      req.ip ||
+      '-'
+    );
+  }
+
+  static async logEvent({ userId, userEmail, action, req, ip, userAgent, details, status = 'SUCCESS', severity = 'info' }) {
     try {
+      const resolvedIp = ip || (req ? this.getClientIp(req) : '-');
+      const resolvedUserAgent = userAgent || (req?.headers ? req.headers['user-agent'] : '');
       const logId = `L-${Math.floor(1000 + Math.random() * 9000)}`;
+      
       const log = new AuditLog({
         id: logId,
-        userId: userId || "",
-        userEmail: userEmail || "",
+        userId: userId || req?.user?.id || "",
+        userEmail: userEmail || req?.user?.email || "",
         action,
-        ip: ip || "-",
-        userAgent: userAgent || "",
-        details,
+        ip: resolvedIp,
+        userAgent: resolvedUserAgent,
+        details: typeof details === 'object' ? JSON.stringify(details) : details,
         status,
         severity,
         time: new Date().toLocaleString(),
