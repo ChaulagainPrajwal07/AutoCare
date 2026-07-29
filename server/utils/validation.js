@@ -57,12 +57,37 @@ class Validation {
     return /^[0-9a-fA-F]{24}$/.test(id);
   }
 
+  static validateDateRange(startDate, endDate) {
+    if (!this.validateDate(startDate) || !this.validateDate(endDate)) {
+      return false;
+    }
+    return new Date(startDate) <= new Date(endDate);
+  }
+
+  static validatePaginationParams(page, limit, maxLimit = 100) {
+    const parsedPage = Math.max(1, parseInt(page, 10) || 1);
+    const parsedLimit = Math.min(maxLimit, Math.max(1, parseInt(limit, 10) || 10));
+    const skip = (parsedPage - 1) * parsedLimit;
+    return { page: parsedPage, limit: parsedLimit, skip };
+  }
+
+  static isPositiveNumber(val) {
+    if (val === null || val === undefined || val === '') return false;
+    const num = Number(val);
+    return !isNaN(num) && num >= 0;
+  }
+
   static sanitizeObject(obj) {
     if (!obj || typeof obj !== 'object') return obj;
+    if (Array.isArray(obj)) {
+      return obj.map(item => typeof item === 'object' ? this.sanitizeObject(item) : (typeof item === 'string' ? this.sanitizeString(item) : item));
+    }
     const sanitized = {};
     for (const [key, value] of Object.entries(obj)) {
       if (typeof value === 'string') {
         sanitized[key] = this.sanitizeString(value);
+      } else if (value && typeof value === 'object') {
+        sanitized[key] = this.sanitizeObject(value);
       } else {
         sanitized[key] = value;
       }
