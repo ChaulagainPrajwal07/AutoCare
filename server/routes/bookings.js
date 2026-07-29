@@ -5,6 +5,8 @@ const Workshop = require("../models/Workshop");
 const { requireAuth, requireRole } = require("../middleware/auth");
 const { sendBookingEmail } = require("../utils/emailService");
 
+const Validation = require("../utils/validation");
+
 const router = express.Router();
 
 // GET ALL BOOKINGS (Self or Admin)
@@ -14,7 +16,40 @@ router.get("/", requireAuth, async (req, res) => {
     if (req.user.role !== "Admin" && req.user.role !== "Superadmin") {
       query.customerEmail = req.user.email;
     }
-    const bookings = await Booking.find(query).sort({ date: -1 });
+    
+    if (req.query.status) {
+      query.status = req.query.status;
+    }
+    if (req.query.service) {
+      query.service = new RegExp(req.query.service, 'i');
+    }
+    if (req.query.search) {
+      const searchRegex = new RegExp(req.query.search, 'i');
+      query.$or = [
+        { customer: searchRegex },
+        { vehicle: searchRegex },
+        { id: searchRegex }
+      ];
+    }
+
+    const total = await Booking.countDocuments(query);
+    
+    if (req.query.page || req.query.limit) {
+      const { page, limit, skip } = Validation.validatePaginationParams(req.query.page, req.query.limit);
+      const bookings = await Booking.find(query).sort({ date: -1, createdAt: -1 }).skip(skip).limit(limit);
+      return res.json({
+        success: true,
+        data: bookings,
+        pagination: {
+          total,
+          page,
+          limit,
+          totalPages: Math.ceil(total / limit)
+        }
+      });
+    }
+
+    const bookings = await Booking.find(query).sort({ date: -1, createdAt: -1 });
     res.json(bookings);
   } catch (err) {
     res.status(500).json({ error: "Failed to fetch bookings." });
