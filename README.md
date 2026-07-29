@@ -28,6 +28,8 @@
 - [🚀 Setup & Installation](#-setup--installation)
 - [👤 Seeded Test Credentials](#-seeded-test-credentials)
 - [📧 Email Notification Service (SMTP)](#-email-notification-service-smtp)
+- [📝 API Request Specifications](#-api-request-specifications)
+
 
 ---
 
@@ -264,4 +266,16 @@ AutoCare Nepal features an automated email notification system built with **Node
 3. **Cancellation Receipts**: Dispatched upon booking cancellation.
 
 ### Mock Logging Fallback
+If SMTP credentials (`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`) are omitted from `.env`, the system automatically defaults to console-based mock logging, allowing offline local testing without external email infrastructure dependencies.
+
+---
+
+## 📝 API Request Specifications
+
+### Booking Query Parameters
+- `status`: String (Optional) - Filter bookings by status (e.g. `Pending`, `Upcoming`, `Confirmed`, `In Progress`, `Completed`, `Cancelled`).
+- `search`: String (Optional) - Perform case-insensitive search across customer name, vehicle description, and booking ID.
+- `page`: Integer (Optional) - Page number for paginated queries (default: `1`).
+- `limit`: Integer (Optional) - Number of records per page (default: `10`, max: `100`).
+
 If `SMTP_USER` or `SMTP_PASS` are unset or contain placeholder strings, Nodemailer automatically operates in **Mock Logging Mode**, printing beautifully formatted email content directly to the backend terminal without throwing errors or requiring external network calls.
