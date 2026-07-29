@@ -3,11 +3,21 @@ const User = require('../models/User');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'autocare_secret_key_123456';
 
+const extractToken = (req) => {
+  if (req.cookies?.auth_session) {
+    return req.cookies.auth_session;
+  }
+  const authHeader = req.headers.authorization;
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    return authHeader.substring(7).trim();
+  }
+  return null;
+};
+
 // Global middleware to populate req.user if a session exists
 const authenticateUser = async (req, res, next) => {
   try {
-    const token = req.cookies?.auth_session || req.headers.authorization?.split(' ')[1];
-    console.log(`[AUTH DEBUG] Path: ${req.path}, Has Token: ${!!token}, Cookies:`, req.cookies);
+    const token = extractToken(req);
     if (!token) {
       req.user = null;
       return next();
@@ -16,22 +26,13 @@ const authenticateUser = async (req, res, next) => {
     let decoded;
     try {
       decoded = jwt.verify(token, JWT_SECRET);
-      console.log(`[AUTH DEBUG] Decoded token:`, decoded);
     } catch (err) {
-      console.log(`[AUTH DEBUG] JWT verify failed:`, err.message);
       req.user = null;
       return next();
     }
 
     const user = await User.findById(decoded.dbId);
-    if (!user) {
-      console.log(`[AUTH DEBUG] User not found by dbId: ${decoded.dbId}`);
-      req.user = null;
-      return next();
-    }
-
-    if (user.status === 'Inactive' || user.status === 'Suspended') {
-      console.log(`[AUTH DEBUG] User inactive/suspended: status=${user.status}`);
+    if (!user || user.status === 'Inactive' || user.status === 'Suspended') {
       req.user = null;
       return next();
     }
@@ -40,21 +41,18 @@ const authenticateUser = async (req, res, next) => {
     req.userId = user.id;
     next();
   } catch (err) {
-    console.error(`[AUTH DEBUG] authenticateUser exception:`, err);
     req.user = null;
     next();
   }
 };
 
 const requireAuth = async (req, res, next) => {
-  // If authenticateUser already ran and populated req.user, just check it
   if (req.user) {
     return next();
   }
 
-  // Fallback direct check if authenticateUser was not run globally
   try {
-    const token = req.cookies?.auth_session || req.headers.authorization?.split(' ')[1];
+    const token = extractToken(req);
     if (!token) {
       return res.status(401).json({ 
         success: false, 
@@ -91,7 +89,6 @@ const requireAuth = async (req, res, next) => {
     req.userId = user.id;
     next();
   } catch (err) {
-    console.error('Auth middleware error:', err);
     res.status(500).json({ 
       success: false, 
       error: 'Authentication failed. Please try again.' 
